@@ -1,0 +1,12 @@
+name = "world-cup-oracle-proxy"
+main = "src/worker/proxy.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[build]
+command = "npx tsc src/worker/proxy.ts --outDir dist/worker --target ES2022 --moduleResolution bundler --module ESNext --skipLibCheck"
+
+# Secret: set via `wrangler secret put ANTHROPIC_API_KEY`
+# Optional: set ALLOWED_ORIGIN to your Walrus site domain in prod
+# [vars]
+# ALLOWED_ORIGIN = "https://your-site.walrus.site"

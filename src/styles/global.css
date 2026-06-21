@@ -1,0 +1,409 @@
+/* ============================================================
+   WORLD CUP ORACLE — GLOBAL STYLES
+   Import variables.css first.
+   ============================================================ */
+
+@import './variables.css';
+
+/* --- Google Fonts: JetBrains Mono --- */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ============================================================
+   RESET
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   SCROLLBAR — thin, dark, accent thumb
+   ============================================================ */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-dim) var(--bg-surface);
+}
+
+*::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--accent-dim);
+  border-radius: 2px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ============================================================
+   TYPOGRAPHY DEFAULTS
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--text-primary);
+}
+
+code, pre, .mono, [data-mono] {
+  font-family: var(--font-mono);
+}
+
+/* All numbers and timestamps should be mono */
+[data-numeric],
+.numeric,
+time {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   BUTTONS — base reset (styled in Button.tsx)
+   ============================================================ */
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   INPUTS — base reset
+   ============================================================ */
+
+input, textarea, select {
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* ============================================================
+   MESSAGE BUBBLES
+   ============================================================ */
+
+.message-bubble {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  max-width: 80%;
+  line-height: 1.6;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+.message-bubble--user {
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  align-self: flex-end;
+  margin-left: auto;
+}
+
+.message-bubble--agent {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  align-self: flex-start;
+}
+
+.message-bubble--agent[data-mode="roast"] {
+  border-left: 2px solid var(--mode-roast);
+}
+
+.message-bubble--agent[data-mode="twin"] {
+  border-left: 2px solid var(--mode-twin);
+}
+
+.message-bubble--agent[data-mode="oracle"] {
+  border-left: 2px solid var(--mode-oracle);
+}
+
+/* Receipt highlights inside roast messages */
+.receipt-quote {
+  color: var(--mode-roast-text);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+/* ============================================================
+   SKELETON / SHIMMER LOADING
+   ============================================================ */
+
+@keyframes shimmer {
+  0%   { background-position: -468px 0; }
+  100% { background-position: 468px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-raised)     0px,
+    var(--bg-hover)      40px,
+    var(--bg-raised)     80px
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton--text {
+  height: 14px;
+  width: 100%;
+  margin-bottom: var(--space-2);
+}
+
+.skeleton--text-short {
+  height: 14px;
+  width: 60%;
+  margin-bottom: var(--space-2);
+}
+
+.skeleton--heading {
+  height: 20px;
+  width: 40%;
+  margin-bottom: var(--space-3);
+}
+
+.skeleton--card {
+  height: 120px;
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
+
+.flex           { display: flex; }
+.flex-col       { flex-direction: column; }
+.items-center   { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between{ justify-content: space-between; }
+.gap-1          { gap: var(--space-1); }
+.gap-2          { gap: var(--space-2); }
+.gap-3          { gap: var(--space-3); }
+.gap-4          { gap: var(--space-4); }
+.flex-1         { flex: 1; }
+
+.w-full         { width: 100%; }
+.h-full         { height: 100%; }
+
+.p-2            { padding: var(--space-2); }
+.p-3            { padding: var(--space-3); }
+.p-4            { padding: var(--space-4); }
+.p-6            { padding: var(--space-6); }
+
+.px-4           { padding-inline: var(--space-4); }
+.py-2           { padding-block: var(--space-2); }
+.py-3           { padding-block: var(--space-3); }
+
+.mt-2           { margin-top: var(--space-2); }
+.mt-4           { margin-top: var(--space-4); }
+.mb-2           { margin-bottom: var(--space-2); }
+.mb-4           { margin-bottom: var(--space-4); }
+
+/* ============================================================
+   FOCUS VISIBLE — keyboard navigation
+   ============================================================ */
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ============================================================
+   ORACLE CONFIDENCE METER (CSS-only conic-gradient)
+   --pct: 0.0 to 1.0 drives the arc
+   ============================================================ */
+
+.confidence-meter {
+  --pct: 0;
+  --deg: calc(var(--pct) * 360deg);
+  --color: var(--text-tertiary);
+
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--color) var(--deg),
+    var(--bg-raised) var(--deg)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.confidence-meter::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  background: var(--bg-surface);
+  border-radius: 50%;
+}
+
+.confidence-meter__label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color);
+}
+
+/* Confidence color thresholds — set via JS style attribute */
+.confidence-meter[data-level="low"]    { --color: var(--text-tertiary); }
+.confidence-meter[data-level="mid"]    { --color: var(--accent-text); }
+.confidence-meter[data-level="high"]   { --color: var(--accent); }
+
+/* ============================================================
+   MEMORY DEPTH BAR
+   ============================================================ */
+
+.memory-bar {
+  height: 3px;
+  background: var(--bg-raised);
+  border-radius: 2px;
+  overflow: hidden;
+  width: 80px;
+}
+
+.memory-bar__fill {
+  height: 100%;
+  background: var(--accent-text);
+  border-radius: 2px;
+  transition: width 600ms ease;
+}
+
+/* ============================================================
+   MODE BADGE
+   ============================================================ */
+
+.mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid;
+}
+
+.mode-badge--twin   { color: var(--mode-twin-text);   border-color: var(--mode-twin);   background: rgba(83, 74, 183, 0.1); }
+.mode-badge--roast  { color: var(--mode-roast-text);  border-color: var(--mode-roast);  background: rgba(216, 90, 48, 0.1); }
+.mode-badge--oracle { color: var(--mode-oracle-text); border-color: var(--mode-oracle); background: rgba(46, 125, 50, 0.1); }
+
+/* ============================================================
+   STATUS PILL
+   ============================================================ */
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.status-pill--correct { color: var(--status-correct); background: rgba(46, 125, 50, 0.12); }
+.status-pill--wrong   { color: var(--status-wrong);   background: rgba(198, 40, 40, 0.12); }
+.status-pill--pending { color: var(--status-pending); background: rgba(90, 90, 90, 0.12); }
+
+/* ============================================================
+   NO HORIZONTAL OVERFLOW ANYWHERE
+   ============================================================ */
+
+html, body, #root {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   MOBILE MINIMUM FONT SIZE
+   ============================================================ */
+
+@media (max-width: 768px) {
+  body  { font-size: 14px; }
+  small { font-size: 12px; }
+}
