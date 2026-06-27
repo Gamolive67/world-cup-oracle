@@ -1,3 +1,4 @@
+world-cup-oracle.netlify.app
 # World Cup Oracle
 
 > The AI agent that predicts what you'll predict — powered by Walrus persistent memory.
