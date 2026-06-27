@@ -1,4 +1,4 @@
-world-cup-oracle.netlify.app
+https://world-cup-oracle.netlify.app
 # World Cup Oracle
 
 > The AI agent that predicts what you'll predict — powered by Walrus persistent memory.
@@ -28,7 +28,7 @@ React 18 + Vite ── Router ── Zustand stores
         ├── Cloudflare Worker proxy (holds ANTHROPIC_API_KEY)
         │           │
         │      Claude claude-sonnet-4-6 (claude.ai)
-        │
+        │5
         └── MemWal client (@mysten-incubation/memwal)
                     │
               4 memory layers:
